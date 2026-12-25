@@ -1,0 +1,43 @@
+{
+  "id": "mummy",
+  "name": "Mummy",
+  "role": "mother",
+  "age": "40s",
+  "gender": "female",
+  "scale": 0.96,
+  "file": "character.svg",
+  "origin": "hip at (0, 0); feet on y = 130",
+  "parts": [
+    "leg-l",
+    "leg-r",
+    "body",
+    "arm-l",
+    "arm-r",
+    "head"
+  ],
+  "faces": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "scared"
+  ],
+  "emotion_map": {
+    "calm": "neutral",
+    "serious": "neutral",
+    "excited": "happy",
+    "whisper": "neutral"
+  },
+  "mouths": [
+    "closed",
+    "mid",
+    "open"
+  ],
+  "blink": true,
+  "colors": {
+    "skin": "#c98f63",
+    "top": "#e0752f"
+  },
+  "licence": "MIT, original artwork"
+}

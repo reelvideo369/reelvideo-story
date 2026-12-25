@@ -1,0 +1,43 @@
+{
+  "id": "priya",
+  "name": "Priya",
+  "role": "young woman",
+  "age": "20s",
+  "gender": "female",
+  "scale": 0.97,
+  "file": "character.svg",
+  "origin": "hip at (0, 0); feet on y = 130",
+  "parts": [
+    "leg-l",
+    "leg-r",
+    "body",
+    "arm-l",
+    "arm-r",
+    "head"
+  ],
+  "faces": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "scared"
+  ],
+  "emotion_map": {
+    "calm": "neutral",
+    "serious": "neutral",
+    "excited": "happy",
+    "whisper": "neutral"
+  },
+  "mouths": [
+    "closed",
+    "mid",
+    "open"
+  ],
+  "blink": true,
+  "colors": {
+    "skin": "#d8a47a",
+    "top": "#d6457a"
+  },
+  "licence": "MIT, original artwork"
+}

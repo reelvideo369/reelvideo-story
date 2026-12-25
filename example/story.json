@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "name": "my-story",
+  "title": "The Early Bird",
+  "brand": "Acme",
+  "lang": "en-us",
+  "size": "1080x1920",
+  "fps": 30,
+  "target_secs": 30,
+  "voice": {
+    "engine": "reel",
+    "narrator": "am_michael",
+    "speed": 1.0
+  },
+  "music": {
+    "file": "audio/music/bgm.mp3",
+    "volume_db": -16,
+    "duck_db": -9
+  },
+  "characters": [
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "art": "arjun",
+      "voice": "am_michael"
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "art": "priya",
+      "voice": "af_heart"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "background": "backgrounds/bedroom.svg",
+      "transition_in": "fade",
+      "cast": [
+        "arjun"
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Arjun was always late. Every single morning.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "background": "backgrounds/street.svg",
+      "transition_in": "push-left",
+      "cast": [
+        "arjun",
+        "priya"
+      ],
+      "lines": [
+        {
+          "who": "priya",
+          "text": "Late again, Arjun?",
+          "emotion": "happy"
+        },
+        {
+          "who": "arjun",
+          "text": "I know, I know!",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "background": "backgrounds/office.svg",
+      "transition_in": "iris",
+      "cast": [
+        "arjun"
+      ],
+      "lines": [
+        {
+          "who": "narrator",
+          "text": "Then one small habit changed everything. Try it free today.",
+          "emotion": "happy"
+        }
+      ]
+    }
+  ]
+}

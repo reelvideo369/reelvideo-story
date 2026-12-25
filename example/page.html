@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>story.js demo</title>
+<link rel="stylesheet" href="build/fonts.css">   <!-- the setup's local fonts, made by storypm.py plan -->
+<style>html,body{margin:0;background:#000;overflow:hidden} text{font-family:Inter,"Noto Sans Devanagari",Mukta,sans-serif}</style>
+</head><body>
+<!-- A demo of story.js with the example story.json: 3 scenes, 2 characters from the asset library (arjun, priya), parallax, camera, captions and transitions. -->
+<svg id="stage">
+
+  <g id="s1" class="scene"><g class="cam">
+    <g data-depth="0.2"><rect x="-200" y="-200" width="1500" height="2400" fill="#1e293b"/><circle cx="560" cy="300" r="70" fill="#fde68a" opacity=".9"/></g>
+    <g data-depth="0.5"><rect x="80" y="420" width="260" height="360" rx="16" fill="#334155"/><rect x="100" y="440" width="220" height="320" rx="10" fill="#0f172a"/></g>
+    <g data-depth="1"><rect x="-200" y="980" width="1500" height="500" fill="#475569"/></g>
+  </g></g>
+
+  <g id="s2" class="scene"><g class="cam">
+    <g data-depth="0.2"><rect x="-200" y="-200" width="1500" height="2400" fill="#bae6fd"/><circle cx="140" cy="220" r="60" fill="#fff7"/></g>
+    <g data-depth="0.5"><rect x="-200" y="560" width="1500" height="240" fill="#94a3b8"/><rect x="60" y="440" width="140" height="360" fill="#64748b"/><rect x="520" y="400" width="160" height="400" fill="#64748b"/></g>
+    <g data-depth="1"><rect x="-200" y="980" width="1500" height="500" fill="#a3a3a3"/><path class="road" d="M-50 1060 H 800" stroke="#fff" stroke-width="10" stroke-dasharray="40 30"/></g>
+  </g></g>
+
+  <g id="s3" class="scene"><g class="cam">
+    <g data-depth="0.2"><rect x="-200" y="-200" width="1500" height="2400" fill="#fef3c7"/></g>
+    <g data-depth="0.6"><rect x="120" y="300" width="480" height="300" rx="18" fill="#fff" stroke="#e5e7eb" stroke-width="6"/>
+      <path class="tick" d="M250 450 l60 60 l120 -140" stroke="#16a34a" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g data-depth="1"><rect x="-200" y="980" width="1500" height="500" fill="#fcd34d"/></g>
+  </g></g>
+
+  <!-- captions on top of every scene -->
+  <g id="cap"><rect id="capbg" rx="22" fill="#000a"/><text id="captxt" font-size="36" font-weight="700" fill="#fff" text-anchor="middle"></text></g>
+</svg>
+<script src="build/timeline.js"></script>
+<script src="build/assets.js"></script>   <!-- the characters of story.json, from the asset library -->
+<script src="build/story.js"></script>
+<script>
+const S = Story, W = S.W, H = S.H;
+/* the characters from the asset library, one copy per scene (cast in story.json) */
+const C = {};
+S.scenes.forEach(sc => { C[sc.id] = {}; sc.cast.forEach(id => { C[sc.id][id] = S.addCharacter(id, document.querySelector("#" + sc.id + " .cam")); }); });
+S.run((t, sc, g) => {
+  const u = S.local(t, sc), p = S.sceneProgress(t, sc), c = C[sc.id];
+  if (sc.id === "s1") {
+    S.camera(g, { zoom: S.lerp(1, 1.12, S.ease.inOutSine(p)) }, t); S.parallax(g, S.lerp(-20, 30, p), 0);
+    S.animate(c.arjun, "arjun", t, { x: W * 0.62, y: H * 0.66, scale: 1.7 });
+  } else if (sc.id === "s2") {
+    S.camera(g, { zoom: 1.02, shake: S.speaking("arjun", t) ? 4 : 0 }, t); S.parallax(g, S.lerp(0, 120, p), 0);
+    const walkIn = S.spring(u - 0.2, { stiffness: 90, damping: 14 });
+    S.animate(c.priya, "priya", t, { x: S.lerp(W + 150, W * 0.30, walkIn), y: H * 0.68, scale: 1.55, walk: walkIn < 0.95 });
+    S.animate(c.arjun, "arjun", t, { x: W * 0.70, y: H * 0.66, scale: 1.6, facing: -1 });
+  } else {
+    S.camera(g, { zoom: S.lerp(1.1, 1, S.ease.outCubic(p)) }, t); S.parallax(g, 0, S.lerp(20, 0, p));
+    S.drawOn(g.querySelector(".tick"), S.progress(u, 0.6, 1.4));
+    S.animate(c.arjun, "arjun", t, { x: W * 0.5, y: H * 0.72, scale: 1.6, wave: true, emotion: "happy" });
+  }
+  /* captions: the words of the current line, built in with the voice */
+  const w = S.words(t, sc), txt = document.getElementById("captxt"), bg = document.getElementById("capbg");
+  txt.setAttribute("x", W / 2);
+  const n = S.wrap(txt, w.shown, W * 0.8, 1.25);
+  txt.setAttribute("y", H * 0.1);   /* captions at the top, clear of the characters */
+  const bb = txt.textContent ? txt.getBBox() : { x: 0, y: 0, width: 0, height: 0 };
+  bg.setAttribute("x", bb.x - 24); bg.setAttribute("y", bb.y - 14); bg.setAttribute("width", bb.width ? bb.width + 48 : 0); bg.setAttribute("height", bb.height + 28);
+  document.getElementById("stage").appendChild(document.getElementById("cap"));
+});
+</script>
+</body></html>
